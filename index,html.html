@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manoj — Photographer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a09;
+      --bg2: #111110;
+      --surface: #181817;
+      --border: #2a2a28;
+      --text: #e8e4dc;
+      --text-muted: #7a7770;
+      --accent: #c8a96e;
+      --accent-dim: #8b7148;
+      --white: #f5f1ea;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,10,9,.95) 0%, transparent 100%);
+      backdrop-filter: blur(2px);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400; letter-spacing: .08em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 1px; background: var(--text); transition: all .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 99;
+      background: var(--bg); flex-direction: column;
+      justify-content: center; align-items: center; gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 300;
+      color: var(--text); text-decoration: none; letter-spacing: .05em;
+      transition: color .25s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      display: grid; place-items: center;
+      padding: 6rem 3rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=85&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      background-repeat: no-repeat;
+      filter: brightness(0.38) saturate(1.15);
+      transition: transform 8s ease;
+    }
+    .hero:hover .hero-bg { transform: scale(1.02); }
+    .hero-grain {
+      position: absolute; inset: 0; opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    .hero-inner { position: relative; max-width: 900px; width: 100%; }
+    .hero-label {
+      font-size: .65rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 2rem;
+      animation: fadeUp .8s ease both;
+    }
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      font-weight: 300; line-height: 1.02;
+      color: var(--white); letter-spacing: -.01em;
+      animation: fadeUp .9s .1s ease both;
+    }
+    .hero-headline em { font-style: italic; color: var(--accent); }
+    .hero-tagline {
+      margin-top: 2rem;
+      font-size: clamp(.8rem, 1.5vw, .95rem);
+      color: var(--text-muted); max-width: 480px;
+      line-height: 1.75; letter-spacing: .04em;
+      animation: fadeUp .9s .2s ease both;
+    }
+    .hero-cta {
+      margin-top: 3rem; display: flex; gap: 1.2rem; flex-wrap: wrap;
+      animation: fadeUp .9s .3s ease both;
+    }
+    .btn {
+      display: inline-block; text-decoration: none;
+      padding: .85rem 2rem; font-size: .7rem;
+      letter-spacing: .18em; text-transform: uppercase;
+      transition: all .25s;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); font-family: 'DM Mono', monospace; font-weight: 400; }
+    .btn-primary:hover { background: var(--white); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text-muted); font-family: 'DM Mono', monospace; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 3rem;
+      display: flex; align-items: center; gap: .8rem;
+      color: var(--text-muted); font-size: .6rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      animation: fadeIn 1.2s .6s ease both;
+    }
+    .scroll-line { width: 40px; height: 1px; background: var(--border); position: relative; overflow: hidden; }
+    .scroll-line::after {
+      content: ''; position: absolute; top: 0; left: -100%;
+      width: 100%; height: 100%; background: var(--accent);
+      animation: slide 2s 1s ease infinite;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: .6rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300; color: var(--white); line-height: 1.1;
+    }
+    .divider { width: 40px; height: 1px; background: var(--accent-dim); margin: 2rem 0; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--bg2); }
+    .about-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-image-wrap { position: relative; }
+    .about-image {
+      width: 100%; aspect-ratio: 3/4;
+      background: var(--surface);
+      position: relative; overflow: hidden;
+    }
+    .about-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(10%) contrast(1.08) brightness(0.92);
+      transition: transform .7s ease, filter .5s ease;
+      display: block;
+    }
+    .about-image:hover img { transform: scale(1.05); filter: grayscale(0%) contrast(1.05) brightness(0.95); }
+    .about-frame {
+      position: absolute; top: -12px; left: -12px;
+      width: 70px; height: 70px;
+      border-top: 1px solid var(--accent); border-left: 1px solid var(--accent);
+    }
+    .about-frame-br {
+      position: absolute; bottom: -12px; right: -12px;
+      width: 70px; height: 70px;
+      border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent);
+    }
+    .about-year {
+      position: absolute; bottom: 1.5rem; left: -3rem;
+      font-size: .6rem; letter-spacing: .2em; color: var(--accent-dim);
+      writing-mode: vertical-rl; transform: rotate(180deg);
+    }
+    .about-content {}
+    .about-content p { color: var(--text-muted); font-size: .85rem; line-height: 1.9; margin-bottom: 1.2rem; letter-spacing: .03em; }
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 2.5rem;
+      border-top: 1px solid var(--border); padding-top: 2.5rem;
+    }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--white); line-height: 1; }
+    .stat-label { font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-muted); margin-top: .4rem; }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--bg); }
+    .gallery-header { max-width: 1100px; margin: 0 auto 3rem; }
+    .gallery-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .gallery-item {
+      background: var(--surface); overflow: hidden;
+      position: relative; cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-column: span 2; aspect-ratio: 16/9; }
+    .gallery-item:nth-child(2) { aspect-ratio: 3/4; }
+    .gallery-item:nth-child(3) { aspect-ratio: 3/4; }
+    .gallery-item:nth-child(4) { aspect-ratio: 3/4; }
+    .gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: 16/9; }
+    .gallery-item:nth-child(6) { aspect-ratio: 1; }
+    .gallery-item:nth-child(7) { aspect-ratio: 1; }
+    .gallery-item:nth-child(8) { aspect-ratio: 1; }
+
+    .gallery-photo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease, filter .4s ease;
+      filter: brightness(0.82) saturate(1.1) contrast(1.05);
+    }
+    .gallery-item:hover .gallery-photo {
+      transform: scale(1.07);
+      filter: brightness(0.7) saturate(1.2) contrast(1.08);
+    }
+
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,9,.9) 0%, rgba(10,10,9,.1) 55%, transparent 100%);
+      opacity: 0; transition: opacity .35s;
+      display: flex; align-items: flex-end; padding: 1.4rem;
+    }
+    .gallery-overlay-content { display: flex; flex-direction: column; gap: .3rem; }
+    .gallery-overlay-text { font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .gallery-overlay-sub { font-size: .55rem; letter-spacing: .12em; color: var(--text-muted); }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-category {
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: .5rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--white); background: rgba(10,10,9,.6);
+      padding: .3rem .7rem; backdrop-filter: blur(4px);
+      border: 1px solid rgba(200,169,110,.2);
+      opacity: 0; transition: opacity .3s;
+    }
+    .gallery-item:hover .gallery-category { opacity: 1; }
+
+    /* ── NATURE SECTION ── */
+    .nature-section {
+      background: var(--bg2); padding: 6rem 3rem;
+    }
+    .nature-header { max-width: 1100px; margin: 0 auto 3rem; }
+    .nature-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+    }
+    .nature-item {
+      position: relative; overflow: hidden; cursor: pointer;
+      background: var(--surface);
+    }
+    .nature-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .nature-item:nth-child(4) { grid-column: span 2; }
+
+    .nature-photo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .7s ease, filter .5s ease;
+      filter: brightness(0.78) saturate(1.15) contrast(1.06);
+    }
+    .nature-item:hover .nature-photo {
+      transform: scale(1.08);
+      filter: brightness(0.65) saturate(1.3) contrast(1.1);
+    }
+    .nature-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,9,.88) 0%, transparent 60%);
+      opacity: 0; transition: opacity .4s;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.2rem;
+    }
+    .nature-item:hover .nature-overlay { opacity: 1; }
+    .nature-title { font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .nature-sub { font-size: .55rem; letter-spacing: .1em; color: var(--text-muted); margin-top: .25rem; }
+
+    .nature-badge {
+      position: absolute; top: .9rem; left: .9rem;
+      font-size: .48rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--white); background: rgba(10,10,9,.55);
+      padding: .28rem .65rem; backdrop-filter: blur(6px);
+      border: 1px solid rgba(200,169,110,.25);
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--bg2); }
+    .contact-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+    }
+    .contact-info p { color: var(--text-muted); font-size: .82rem; line-height: 1.9; letter-spacing: .03em; margin-bottom: 2.5rem; }
+    .contact-detail { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-label { font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); width: 60px; flex-shrink: 0; padding-top: .1rem; }
+    .contact-item-value { font-size: .8rem; color: var(--text); letter-spacing: .03em; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-bottom: 1px; }
+    .form-group { position: relative; }
+    .form-group label { display: block; font-size: .55rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: .5rem; padding-left: 1rem; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-family: 'DM Mono', monospace;
+      font-size: .78rem; padding: .9rem 1rem;
+      outline: none; transition: border-color .25s, background .25s;
+      -webkit-appearance: none; appearance: none; letter-spacing: .04em;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); background: rgba(200,169,110,.03); }
+    .form-group textarea { resize: none; height: 130px; }
+    .form-spacer { margin-bottom: 1px; }
+    .form-submit {
+      margin-top: 1.5rem; width: 100%; padding: 1rem; background: var(--accent);
+      color: var(--bg); border: none; cursor: pointer;
+      font-family: 'DM Mono', monospace; font-size: .7rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      font-weight: 400; transition: background .25s, transform .15s;
+    }
+    .form-submit:hover { background: var(--white); }
+    .form-submit:active { transform: scale(.99); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 2rem 3rem; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--white); letter-spacing: .06em; }
+    .footer-copy { font-size: .58rem; letter-spacing: .15em; color: var(--text-muted); }
+    .footer-socials { display: flex; gap: 1.5rem; }
+    .footer-socials a { font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color .25s; }
+    .footer-socials a:hover { color: var(--accent); }
+
+    /* ── LEARN / COURSES ── */
+    .learn-section { background: var(--bg); padding: 6rem 3rem; }
+    .learn-header { max-width: 1100px; margin: 0 auto 4rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; }
+    .learn-header-right { font-size: .7rem; letter-spacing: .14em; color: var(--text-muted); max-width: 320px; line-height: 1.8; }
+
+    .course-tabs { max-width: 1100px; margin: 0 auto 3rem; display: flex; gap: 0; border-bottom: 1px solid var(--border); }
+    .course-tab {
+      padding: .75rem 1.6rem; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--text-muted); background: none; border: none; cursor: pointer;
+      font-family: 'DM Mono', monospace; border-bottom: 2px solid transparent;
+      margin-bottom: -1px; transition: color .2s, border-color .2s;
+    }
+    .course-tab:hover { color: var(--text); }
+    .course-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .course-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .course-card {
+      background: var(--surface); border: 1px solid var(--border);
+      overflow: hidden; transition: border-color .3s, transform .3s;
+      display: flex; flex-direction: column;
+    }
+    .course-card:hover { border-color: var(--accent-dim); transform: translateY(-4px); }
+    .course-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; }
+    .course-thumb img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) saturate(1.1); transition: transform .6s ease; display: block; }
+    .course-card:hover .course-thumb img { transform: scale(1.06); }
+    .course-level {
+      position: absolute; top: .8rem; left: .8rem;
+      font-size: .48rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: .28rem .7rem; backdrop-filter: blur(6px);
+      border: 1px solid rgba(200,169,110,.3); color: var(--white); background: rgba(10,10,9,.55);
+    }
+    .course-play {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .3s;
+    }
+    .course-card:hover .course-play { opacity: 1; }
+    .course-play-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(200,169,110,.85); display: flex; align-items: center; justify-content: center;
+    }
+    .course-play-btn svg { width: 18px; height: 18px; fill: var(--bg); margin-left: 3px; }
+
+    .course-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+    .course-cat { font-size: .52rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+    .course-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 300; color: var(--white); line-height: 1.25; margin-bottom: .6rem; }
+    .course-desc { font-size: .72rem; color: var(--text-muted); line-height: 1.7; letter-spacing: .03em; margin-bottom: 1.2rem; flex: 1; }
+    .course-meta { display: flex; align-items: center; gap: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+    .course-meta-item { font-size: .58rem; letter-spacing: .12em; color: var(--text-muted); display: flex; align-items: center; gap: .35rem; }
+    .course-meta-item svg { width: 12px; height: 12px; stroke: var(--accent-dim); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+    .course-enroll {
+      margin-top: 1.2rem; display: block; width: 100%; text-align: center;
+      padding: .72rem; background: transparent; border: 1px solid var(--border);
+      color: var(--text-muted); font-family: 'DM Mono', monospace;
+      font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+      cursor: pointer; transition: all .25s; text-decoration: none; box-sizing: border-box;
+    }
+    .course-enroll:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .course-enroll.featured { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .course-enroll.featured:hover { background: var(--white); border-color: var(--white); }
+    .course-card.featured-card { border-color: var(--accent-dim); }
+    .featured-badge {
+      position: absolute; top: .8rem; right: .8rem;
+      font-size: .48rem; letter-spacing: .18em; text-transform: uppercase;
+      padding: .28rem .7rem; background: var(--accent); color: var(--bg);
+    }
+
+    .learn-testimonials { max-width: 1100px; margin: 4rem auto 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .learn-testi { background: var(--surface); border: 1px solid var(--border); padding: 1.6rem; }
+    .learn-testi-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 300; font-style: italic; color: var(--white); line-height: 1.5; margin-bottom: 1.2rem; }
+    .learn-testi-author { display: flex; align-items: center; gap: .8rem; }
+    .learn-testi-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--border); object-fit: cover; flex-shrink: 0; }
+    .learn-testi-name { font-size: .62rem; letter-spacing: .12em; color: var(--accent); }
+    .learn-testi-role { font-size: .55rem; letter-spacing: .1em; color: var(--text-muted); }
+    .learn-stars { display: flex; gap: 2px; margin-bottom: .8rem; }
+    .learn-stars span { color: var(--accent); font-size: .8rem; }
+
+    .learn-cta-band { max-width: 1100px; margin: 4rem auto 0; background: var(--surface); border: 1px solid var(--border); padding: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; }
+    .learn-cta-band-title { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--white); line-height: 1.2; margin-bottom: .5rem; }
+    .learn-cta-band-sub { font-size: .72rem; color: var(--text-muted); letter-spacing: .04em; line-height: 1.7; }
+    .learn-cta-band-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    @media (max-width: 900px) {
+      .course-grid { grid-template-columns: 1fr 1fr; }
+      .learn-testimonials { grid-template-columns: 1fr; }
+      .learn-cta-band { flex-direction: column; }
+      .learn-section { padding: 4rem 1.5rem; }
+      .learn-header { flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .course-grid { grid-template-columns: 1fr; }
+      .course-tabs { overflow-x: auto; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slide {
+      0%   { left: -100%; }
+      50%  { left: 100%; }
+      100% { left: 100%; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 1.5rem; }
+      .nature-section { padding: 4rem 1.5rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-year { display: none; }
+      .about-image { max-height: 420px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:nth-child(1) { grid-column: span 2; }
+      .gallery-item:nth-child(5) { grid-column: span 2; }
+      .nature-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .nature-item:nth-child(1) { grid-column: span 2; grid-row: span 1; height: 260px; }
+      .nature-item:nth-child(4) { grid-column: span 2; height: 220px; }
+      .nature-item { height: 200px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .hero-scroll { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-headline { font-size: 3rem; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 1; }
+      .gallery-item { aspect-ratio: 4/3 !important; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .nature-grid { grid-template-columns: 1fr; }
+      .nature-item:nth-child(1),
+      .nature-item:nth-child(4) { grid-column: span 1; }
+      .nature-item { height: 220px !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Manoj.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Work</a></li>
+    <li><a href="#nature">Nature</a></li>
+    <li><a href="#learn">Learn</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#gallery" class="mobile-link">Work</a>
+  <a href="#nature" class="mobile-link">Nature</a>
+  <a href="#learn" class="mobile-link">Learn</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO — Milky Way / Mountain -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <p class="hero-label">The moon is beautiful, isn't it.</p>
+    <h1 class="hero-headline">
+      Light is<br/>the <em>language</em><br/>I speak.
+    </h1>
+    <p class="hero-tagline">
+      Capturing moments that breathe — nature, wildlife, cosmos, and editorial work where every frame holds stillness in motion.
+    </p>
+    <div class="hero-cta">
+      <a href="#gallery" class="btn btn-primary">View Portfolio</a>
+      <a href="#contact" class="btn btn-outline">Work With Me</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-image-wrap">
+      <div class="about-image">
+        <!-- Atmospheric forest / nature self-portrait style -->
+        <img
+          src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=800&q=85&auto=format&fit=crop"
+          alt="Dense forest light rays — nature photography"
+          loading="lazy"
+        />
+      </div>
+      <div class="about-frame"></div>
+      <div class="about-frame-br"></div>
+      <span class="about-year">EST. 2016</span>
+    </div>
+
+    <div class="about-content">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">A story told<br/>through stillness.</h2>
+      <div class="divider"></div>
+      <p>
+        I'm Manoj — a freelance photographer based in Hyderabad with over eight years spent chasing the perfect frame. My work lives at the intersection of raw documentary and considered composition.
+      </p>
+      <p>
+        Whether it's the first light falling on a mountain ridge, the cosmos unfurling across a desert sky, or a wild animal caught in an unguarded moment — I believe every image should feel like a held breath.
+      </p>
+      <p>
+        I work with brands, publications, and individuals who understand that great photography isn't just documentation. It's an act of translation.
+      </p>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years</div>
+        </div>
+        <div>
+          <div class="stat-num">340</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div>
+          <div class="stat-num">60+</div>
+          <div class="stat-label">Clients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY — Mixed: Landscape / Portrait / Editorial / Street / Nature / Wildlife -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <p class="section-label">Selected Work</p>
+    <h2 class="section-title">Portfolio</h2>
+  </div>
+  <div class="gallery-grid">
+
+    <!-- 1 — Sweeping mountain landscape (wide) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85&auto=format&fit=crop"
+        alt="Mountain landscape at golden hour"
+        loading="lazy"
+      />
+      <span class="gallery-category">Landscape</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">Golden Hour, Alpine Ridge</span>
+          <span class="gallery-overlay-sub">Landscape · 2024</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 — Lone elephant (tall) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=800&q=85&auto=format&fit=crop"
+        alt="Elephant in the wild at sunset"
+        loading="lazy"
+      />
+      <span class="gallery-category">Wildlife</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">Gentle Giant</span>
+          <span class="gallery-overlay-sub">Wildlife · Dusk</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 — Night sky / Milky Way (tall) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=800&q=85&auto=format&fit=crop"
+        alt="Milky Way galaxy over dark landscape"
+        loading="lazy"
+      />
+      <span class="gallery-category">Astrophotography</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">The Milky Way</span>
+          <span class="gallery-overlay-sub">Cosmos · Long Exposure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 — Lion portrait (tall) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=800&q=85&auto=format&fit=crop"
+        alt="Lion portrait in golden light"
+        loading="lazy"
+      />
+      <span class="gallery-category">Wildlife</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">King of the Savanna</span>
+          <span class="gallery-overlay-sub">Wildlife · Golden Hour</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 — Ocean / Coastline at sunset (wide) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1200&q=85&auto=format&fit=crop"
+        alt="Ocean waves at sunset with dramatic sky"
+        loading="lazy"
+      />
+      <span class="gallery-category">Seascape</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">Ocean at Dusk</span>
+          <span class="gallery-overlay-sub">Seascape · Long Exposure</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 — Eagle / Bird in flight (square) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=700&q=85&auto=format&fit=crop"
+        alt="Eagle in flight against blue sky"
+        loading="lazy"
+      />
+      <span class="gallery-category">Birds</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">Eagle — Freedom</span>
+          <span class="gallery-overlay-sub">Avian · In Flight</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 — Nebula / Space (square) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700&q=85&auto=format&fit=crop"
+        alt="Colorful nebula in deep space"
+        loading="lazy"
+      />
+      <span class="gallery-category">Deep Space</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">Nebula — Birth of Stars</span>
+          <span class="gallery-overlay-sub">Astrophotography · Cosmos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 — Dense forest / Redwoods (square) -->
+    <div class="gallery-item">
+      <img class="gallery-photo"
+        src="https://images.unsplash.com/photo-1440342359743-84fcb8c21f21?w=700&q=85&auto=format&fit=crop"
+        alt="Sunbeams through ancient forest trees"
+        loading="lazy"
+      />
+      <span class="gallery-category">Forest</span>
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-content">
+          <span class="gallery-overlay-text">Cathedral of Trees</span>
+          <span class="gallery-overlay-sub">Nature · Forest Light</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- NATURE, SPACE & ANIMALS — Dedicated Section -->
+<section class="nature-section" id="nature">
+  <div class="nature-header">
+    <p class="section-label">Earth · Space · Wildlife</p>
+    <h2 class="section-title">Where the wild<br/>things <em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent)">breathe.</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="nature-grid">
+
+    <!-- 1 — Snow leopard (large left) -->
+    <div class="nature-item">
+      <img class="nature-photo"
+        src="https://images.unsplash.com/photo-1512047022988-6dd1975c6eef?w=1000&q=85&auto=format&fit=crop"
+        alt="Snow leopard in natural habitat"
+        loading="lazy"
+      />
+      <span class="nature-badge">Wildlife</span>
+      <div class="nature-overlay">
+        <div class="nature-title">Snow Leopard — High Himalayas</div>
+        <div class="nature-sub">One of earth's most elusive big cats</div>
+      </div>
+    </div>
+
+    <!-- 2 — Northern Lights -->
+    <div class="nature-item">
+      <img class="nature-photo"
+        src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800&q=85&auto=format&fit=crop"
+        alt="Northern lights aurora borealis"
+        loading="lazy"
+      />
+      <span class="nature-badge">Aurora</span>
+      <div class="nature-overlay">
+        <div class="nature-title">Aurora Borealis</div>
+        <div class="nature-sub">Solar winds painting the sky</div>
+      </div>
+    </div>
+
+    <!-- 3 — Humpback Whale -->
+    <div class="nature-item">
+      <img class="nature-photo"
+        src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=800&q=85&auto=format&fit=crop"
+        alt="Humpback whale breaching the ocean"
+        loading="lazy"
+      />
+      <span class="nature-badge">Ocean Life</span>
+      <div class="nature-overlay">
+        <div class="nature-title">Humpback Breach</div>
+        <div class="nature-sub">40 tonnes of grace in motion</div>
+      </div>
+    </div>
+
+    <!-- 4 — Volcanic eruption / Earth power (wide) -->
+    <div class="nature-item">
+      <img class="nature-photo"
+        src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=1200&q=85&auto=format&fit=crop"
+        alt="Volcanic eruption with lava flows at night"
+        loading="lazy"
+      />
+      <span class="nature-badge">Earth Forces</span>
+      <div class="nature-overlay">
+        <div class="nature-title">Kilauea — Earth's Fire</div>
+        <div class="nature-sub">Creation and destruction in one frame</div>
+      </div>
+    </div>
+
+    <!-- 5 — Wolf pack / lone wolf -->
+    <div class="nature-item">
+      <img class="nature-photo"
+        src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=800&q=85&auto=format&fit=crop"
+        alt="Wolf in snowy forest wilderness"
+        loading="lazy"
+      />
+      <span class="nature-badge">Predator</span>
+      <div class="nature-overlay">
+        <div class="nature-title">Lone Wolf — Winter</div>
+        <div class="nature-sub">Silence before the howl</div>
+      </div>
+    </div>
+
+    <!-- 6 — Saturn / Planets -->
+    <div class="nature-item">
+      <img class="nature-photo"
+        src="https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=800&q=85&auto=format&fit=crop"
+        alt="Planet and stars in deep space"
+        loading="lazy"
+      />
+      <span class="nature-badge">Cosmos</span>
+      <div class="nature-overlay">
+        <div class="nature-title">Our Solar System</div>
+        <div class="nature-sub">Light from 1.5 billion km away</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- LEARN / PHOTOGRAPHY COURSES -->
+<section class="learn-section" id="learn">
+
+  <div class="learn-header">
+    <div class="learn-header-left">
+      <p class="section-label">Photography School</p>
+      <h2 class="section-title">Learn to see<br/>the world through<br/><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent)">your lens.</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="learn-header-right">
+      From total beginner to advanced field techniques — every course is built from eight years of real-world shooting across landscapes, wildlife, and the cosmos. Learn at your own pace, with lifetime access.
+    </div>
+  </div>
+
+  <div class="course-tabs">
+    <button class="course-tab active" onclick="filterCourses('all', this)">All Courses</button>
+    <button class="course-tab" onclick="filterCourses('beginner', this)">Beginner</button>
+    <button class="course-tab" onclick="filterCourses('landscape', this)">Landscape</button>
+    <button class="course-tab" onclick="filterCourses('wildlife', this)">Wildlife</button>
+    <button class="course-tab" onclick="filterCourses('astro', this)">Astrophotography</button>
+    <button class="course-tab" onclick="filterCourses('editing', this)">Editing</button>
+  </div>
+
+  <div class="course-grid" id="courseGrid">
+
+    <div class="course-card" data-cat="beginner">
+      <div class="course-thumb">
+        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=700&q=80&auto=format&fit=crop" alt="Camera basics course" loading="lazy"/>
+        <span class="course-level">Beginner</span>
+        <div class="course-play"><div class="course-play-btn"><svg viewBox="0 0 24 24" fill="var(--bg)"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <p class="course-cat">Foundations</p>
+        <h3 class="course-title">Photography from Zero</h3>
+        <p class="course-desc">Master your camera's manual controls, understand exposure triangles, and start composing images with intention — even before you go on location.</p>
+        <div class="course-meta">
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>6 hrs</span>
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>2,140 students</span>
+          <span class="course-meta-item">★ 4.9</span>
+        </div>
+        <a href="#contact" class="course-enroll">Enroll Free &rarr;</a>
+      </div>
+    </div>
+
+    <div class="course-card featured-card" data-cat="landscape">
+      <div class="course-thumb">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=80&auto=format&fit=crop" alt="Landscape photography masterclass" loading="lazy"/>
+        <span class="course-level">Intermediate</span>
+        <span class="featured-badge">&#9733; Most Popular</span>
+        <div class="course-play"><div class="course-play-btn"><svg viewBox="0 0 24 24" fill="var(--bg)"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <p class="course-cat">Landscape &amp; Nature</p>
+        <h3 class="course-title">Golden Hour Mastery</h3>
+        <p class="course-desc">Chase light like a pro — learn how to scout locations, time the perfect shot, use ND filters, and compose landscapes that feel alive. Includes field exercises.</p>
+        <div class="course-meta">
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>12 hrs</span>
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>3,820 students</span>
+          <span class="course-meta-item">★ 4.9</span>
+        </div>
+        <a href="#contact" class="course-enroll featured">Enroll &mdash; &#8377;1,499 &rarr;</a>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="wildlife">
+      <div class="course-thumb">
+        <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=700&q=80&auto=format&fit=crop" alt="Wildlife photography course" loading="lazy"/>
+        <span class="course-level">Intermediate</span>
+        <div class="course-play"><div class="course-play-btn"><svg viewBox="0 0 24 24" fill="var(--bg)"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <p class="course-cat">Wildlife</p>
+        <h3 class="course-title">Wildlife in the Wild</h3>
+        <p class="course-desc">From tracking animal behaviour to burst shooting techniques — learn how patience, silence, and the right focal length combine to capture extraordinary wildlife moments.</p>
+        <div class="course-meta">
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>9 hrs</span>
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>1,670 students</span>
+          <span class="course-meta-item">★ 4.8</span>
+        </div>
+        <a href="#contact" class="course-enroll">Enroll &mdash; &#8377;999 &rarr;</a>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="astro">
+      <div class="course-thumb">
+        <img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=700&q=80&auto=format&fit=crop" alt="Astrophotography milky way" loading="lazy"/>
+        <span class="course-level">Advanced</span>
+        <div class="course-play"><div class="course-play-btn"><svg viewBox="0 0 24 24" fill="var(--bg)"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <p class="course-cat">Astrophotography</p>
+        <h3 class="course-title">Shooting the Milky Way</h3>
+        <p class="course-desc">Plan night sky shoots with precision — find dark sky locations, calculate exposure for stars, stack frames, and bring the cosmos to life in post-processing.</p>
+        <div class="course-meta">
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>10 hrs</span>
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>980 students</span>
+          <span class="course-meta-item">★ 5.0</span>
+        </div>
+        <a href="#contact" class="course-enroll">Enroll &mdash; &#8377;1,299 &rarr;</a>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="editing">
+      <div class="course-thumb">
+        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=700&q=80&auto=format&fit=crop" alt="Photo editing Lightroom" loading="lazy"/>
+        <span class="course-level">All Levels</span>
+        <div class="course-play"><div class="course-play-btn"><svg viewBox="0 0 24 24" fill="var(--bg)"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <p class="course-cat">Post-Processing</p>
+        <h3 class="course-title">Lightroom Like a Pro</h3>
+        <p class="course-desc">Develop your own editing style — from RAW processing and colour grading to masking, local adjustments, and building consistent presets that define your visual identity.</p>
+        <div class="course-meta">
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>8 hrs</span>
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>2,310 students</span>
+          <span class="course-meta-item">★ 4.8</span>
+        </div>
+        <a href="#contact" class="course-enroll">Enroll &mdash; &#8377;799 &rarr;</a>
+      </div>
+    </div>
+
+    <div class="course-card" data-cat="beginner landscape">
+      <div class="course-thumb">
+        <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=700&q=80&auto=format&fit=crop" alt="Composition storytelling course" loading="lazy"/>
+        <span class="course-level">Beginner–Intermediate</span>
+        <div class="course-play"><div class="course-play-btn"><svg viewBox="0 0 24 24" fill="var(--bg)"><polygon points="5,3 19,12 5,21"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <p class="course-cat">Composition &amp; Eye</p>
+        <h3 class="course-title">The Art of Seeing</h3>
+        <p class="course-desc">Go beyond rules of thirds — learn visual storytelling, leading lines, negative space, and how to train your eye to spot extraordinary frames in ordinary moments.</p>
+        <div class="course-meta">
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 hrs</span>
+          <span class="course-meta-item"><svg viewBox="0 0 24 24" stroke="var(--accent-dim)" fill="none" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>1,890 students</span>
+          <span class="course-meta-item">★ 4.9</span>
+        </div>
+        <a href="#contact" class="course-enroll">Enroll &mdash; &#8377;699 &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="learn-testimonials">
+    <div class="learn-testi">
+      <div class="learn-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+      <p class="learn-testi-quote">&ldquo;Manoj's landscape course completely changed how I see light. I went from snapshots to images I'm actually proud of &mdash; in two weeks.&rdquo;</p>
+      <div class="learn-testi-author">
+        <img class="learn-testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&fit=crop&auto=format" alt="Rahul" loading="lazy"/>
+        <div><p class="learn-testi-name">Rahul Desai</p><p class="learn-testi-role">Hobbyist &middot; Pune</p></div>
+      </div>
+    </div>
+    <div class="learn-testi">
+      <div class="learn-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+      <p class="learn-testi-quote">&ldquo;The Milky Way course was worth every rupee. I captured my first proper star-scape last month and it's now my most saved post ever.&rdquo;</p>
+      <div class="learn-testi-author">
+        <img class="learn-testi-avatar" src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&q=80&fit=crop&auto=format" alt="Sneha" loading="lazy"/>
+        <div><p class="learn-testi-name">Sneha Nair</p><p class="learn-testi-role">Enthusiast &middot; Kochi</p></div>
+      </div>
+    </div>
+    <div class="learn-testi">
+      <div class="learn-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+      <p class="learn-testi-quote">&ldquo;I've tried many online photography courses &mdash; Manoj's Wildlife module is the only one that taught me to anticipate animal behaviour.&rdquo;</p>
+      <div class="learn-testi-author">
+        <img class="learn-testi-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80&fit=crop&auto=format" alt="Arjun" loading="lazy"/>
+        <div><p class="learn-testi-name">Arjun Mehta</p><p class="learn-testi-role">Wildlife Enthusiast &middot; Bengaluru</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="learn-cta-band">
+    <div>
+      <h3 class="learn-cta-band-title">Join a Live Workshop<br/><em style="font-style:italic;color:var(--accent)">in the field.</em></h3>
+      <p class="learn-cta-band-sub">Small group expeditions to Hampi, Coorg &amp; Ladakh &mdash; shoot alongside Manoj<br/>for 3&ndash;5 days with daily feedback and one-to-one mentoring.</p>
+    </div>
+    <div class="learn-cta-band-actions">
+      <a href="#contact" class="btn btn-primary">Book a Workshop</a>
+      <a href="#contact" class="btn btn-outline">Ask a Question</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's create<br/>something<br/><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent)">remarkable.</em></h2>
+      <div class="divider"></div>
+      <p>
+        Whether you have a project in mind or simply want to explore possibilities — nature expeditions, wildlife shoots, astrophotography tours — I'd love to hear from you.
+      </p>
+      <div class="contact-detail">
+        <div class="contact-item">
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4528242b2a2f0529202b366b363130212c2a">[email&#160;protected]</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Phone</span>
+          <span class="contact-item-value">+91 98765 43210</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Based</span>
+          <span class="contact-item-value">Hyderabad, Telangana</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Avail.</span>
+          <span class="contact-item-value">Open for new projects</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" required/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required/>
+        </div>
+      </div>
+      <div class="form-spacer">
+        <div class="form-group">
+          <label for="project">Project Type</label>
+          <select id="project">
+            <option value="" disabled selected>Select a category</option>
+            <option>Nature &amp; Landscape</option>
+            <option>Wildlife Photography</option>
+            <option>Astrophotography</option>
+            <option>Portrait Session</option>
+            <option>Wedding Photography</option>
+            <option>Editorial / Commercial</option>
+            <option>Event Coverage</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-spacer" style="margin-top:1px">
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about your project, vision, timeline..." required></textarea>
+        </div>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+      <p id="form-msg" style="margin-top:1rem;font-size:.65rem;letter-spacing:.15em;color:var(--accent);display:none;text-align:center;">
+        Message sent. I'll be in touch soon.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Manoj.</span>
+  <span class="footer-copy">© 2026 Manoj Photography. All rights reserved.</span>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">Behance</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
+  // Course filter tabs
+  function filterCourses(cat, btn) {
+    document.querySelectorAll('.course-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.course-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat.includes(cat)) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+</script><script>
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    menu.classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      ham.classList.remove('open');
+      menu.classList.remove('open');
+    });
+  });
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    msg.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { msg.style.display = 'none'; }, 5000);
+  }
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.about-inner, .gallery-item, .nature-item, .contact-inner').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity .7s ease, transform .7s ease';
+    observer.observe(el);
+  });
+
+  // Stagger gallery items
+  document.querySelectorAll('.gallery-item, .nature-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.08}s`;
+  });
+
+  // Parallax subtle on hero
+  window.a
